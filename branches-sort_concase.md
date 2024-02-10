@@ -11,8 +11,8 @@
 ````idris src/Compiler/CaseOpts.idr
 sortCase : CExp vars -> CExp vars
 sortCase = go where
-  -- to care identity checker.
-  -- case x of ...; [] -> []  -=>  case x of ...; [] => x
+  -- to care for an identity checker.
+  -- case x of Just y => ...; [] -> []  -=>  case x of Just y => ...; _ => x
   cmpConstr : Name -> CExp vars -> CExp vars -> Lazy (CExp vars) -> CExp vars
   cmpConstr con1 (CCon _ con2 _ _ _) sc c = if con1 == con2 then sc else c
   cmpConstr _ _ _ c = c
