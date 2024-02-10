@@ -20,7 +20,7 @@ NiiやNothingなんて山ほど出現するんだし、結構な節約になる�
 
 ## 計測
 
-upstream/main c74f54c1222123906616dcf51a9aba5ef0b9b4e9
+### upstream/main c74f54c1222123906616dcf51a9aba5ef0b9b4e9
 ````
  ((c74f54c12...) %)$ find tests/refc/ -name output.valgrind.refc.log -exec grep total -H {} \;
 tests/refc/args/output.valgrind.refc.log:==10476==   total heap usage: 11,198 allocs, 11,198 frees, 227,915 bytes allocated
@@ -41,7 +41,7 @@ tests/refc/prims/output.valgrind.refc.log:==10709==   total heap usage: 5,918 al
 tests/refc/basicpatternmatch/output.valgrind.refc.log:==10713==   total heap usage: 19,644 allocs, 19,643 frees, 392,080 bytes allocated````
 ````
 
-origin/erase_trivial_constuctors de614ea26a3e2215eb8b32ba30bfe309bf81a10d
+### origin/erase_trivial_constuctors de614ea26a3e2215eb8b32ba30bfe309bf81a10d
 ````
  (erase_trivial_constructors %=)$ find tests/refc/ -name output.valgrind.refc.log -exec grep total -H {} \;
 tests/refc/args/output.valgrind.refc.log:==14281==   total heap usage: 9,413 allocs, 9,413 frees, 195,972 bytes allocated
