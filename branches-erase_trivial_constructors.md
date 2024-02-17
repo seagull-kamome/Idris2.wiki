@@ -16,7 +16,7 @@ NiiやNothingなんて山ほど出現するんだし、結構な節約になる�
   Cコンパイラが除去してくれるし、まいっか。消すのは簡単で、単にcaseのalt節を並び替えてNILやNOTHINGを
   default節に移動すればよい。そして、そのような簡略化はRefCに限らずあちこちで有用なはずなので、バックエンドに
   やらせずにもう少し上流で解決するべき。
-* Precise reference countingのマージによって壊れる予定。NULLが２つ必要かも。
+* ~~Precise reference countingのマージによって壊れる予定。NULLが２つ必要かも。~~ 平気だった
 
 ## 計測
 
