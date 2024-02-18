@@ -9,25 +9,25 @@
 * [erase_trivial_constructors](branches-erase_trivial_constructors) -- NIL,NOTHING,ZERO,UNITといったコンストラクタをNULLに割り当ててコスト節減
 
 # やってみたい事
-### unboxing関係
+#### unboxing関係
 整数の算術操作で、一旦シフトしてuint32_tに戻してから計算して、またシフトしてValue*に戻すのが気持ち悪い。
 これを削減したい。ANFになっているのでASTのレベルで検出するのは難しい。AVarに型をつけるしかないのか。
 操作が連続している場合にはcopから情報を戻すだけなのでいいが、少し距離が離れるともうだめになってしまう。
 
-### Value_Headerのサイズを節約
+#### Value_Headerのサイズを節約
 　Value_Header {int refCounter; int tag } だとヘッダのサイズが16byte。に対してint型が8byteなので
 これはメモリの使用効率が三分の１しか無いという事を意味する。tagもrefCounterもこんなに大きいサイズはいらない
 ので縮小するだけで空間効率が向上する。
 
-### よく使うサイズのオブジェクトをキャッシュしてフリーリスト割当する
-### よく使う値を静的割当する
+#### よく使うサイズのオブジェクトをキャッシュしてフリーリスト割当する
+#### よく使う値を静的割当する
 　erase_trivial_constructorと同じだけど、IntegertとかStringでも0,1,空文字列等、出現し易い値というものが存在する。
 こういうのは事前に静的生成しておいて共有すれば割当効率が上がる。
 unboxが無い場合は、小さい整数にこれを適用するとかなり効果が高い。
 
 #### 循環参照
 
-### multi threading対応
+#### multi threading対応
 refcはmulti threadingに対応していないのをなんとかする。
 * 今残ってる作りかけのゴミを削除
 * idris2ではfuture baseのマルチタスクを使いたいらしいので、futureをCで実装するだけなのだが、
@@ -38,7 +38,7 @@ refcはmulti threadingに対応していないのをなんとかする。
       タスクのwaitとjoinを処理しないといけない。
     * chezscheme版はなんも考えずにfuture１つに付きスレッド一つ立ち上げてるように見えるが…これ本当に大丈夫か？
 
-### Cから外部schemeインタプリタにFFIできればコンパイラをRefCにコンパイルしてREPLも動くようにできるのでは？
+#### Cから外部schemeインタプリタにFFIできればコンパイラをRefCにコンパイルしてREPLも動くようにできるのでは？
 めんどくさすぎる
 
 
