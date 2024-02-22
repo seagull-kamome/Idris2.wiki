@@ -1,3 +1,5 @@
+マージされました
+
 ## Motivation
 
 　NIL, NOTHING, ZEROそれにUNITのために一々コンストラクタをmallocするのがキモい。
