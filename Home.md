@@ -14,6 +14,10 @@
 これを削減したい。ANFになっているのでASTのレベルで検出するのは難しい。AVarに型をつけるしかないのか。
 操作が連続している場合にはcopから情報を戻すだけなのでいいが、少し距離が離れるともうだめになってしまう。
 
+### Pluggable value type
+　今はValueのtagはenumになっていてすべての型がハードコーディングされているが、これをpluggableにしたい。
+普通にvtableをつければいいだけなのだが。
+
 #### Value_Headerのサイズを節約
 　Value_Header {int refCounter; int tag } だとヘッダのサイズが16byte。に対してint型が8byteなので
 これはメモリの使用効率が三分の１しか無いという事を意味する。tagもrefCounterもこんなに大きいサイズはいらない
