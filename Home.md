@@ -2,13 +2,17 @@
 
 
 ## branches
-* [main](branches-main)  -- （ほぼ）全部入り。マージの実験と私の常用バージョン
-* [sort_concase](branches-sort_concase) -- パターンマッチ順をソートしてみようという試み
-* [unbox_small_int](branches-unbox_small_int) -- 小さい整数型をポインタにパックしてunboxする試み
-* [suppress_arglist_wrapper](branches-suppress_arglist_wrapper) -- クロージャの実装の汚さに嫌気がさしてやった。事故ってゴミだらけ
+* [main][]  -- （ほぼ）全部入り。マージの実験と私の常用バージョン
+* [sort_concase][] -- パターンマッチ順をソートしてみようという試み
+* [unbox_small_int][] -- 小さい整数型をポインタにパックしてunboxする試み
+* [suppress_arglist_wrapper][] -- クロージャの実装の汚さに嫌気がさしてやった。事故ってゴミだらけ
 * ~~[erase_trivial_constructors](branches-erase_trivial_constructors) -- NIL,NOTHING,ZERO,UNITといったコンストラクタをNULLに割り当ててコスト節減~~ マージされました
 * [refc-sticky-value][] -- 不死データの導入と、関連する改善提案
 
+[main]: branches-main
+[sort_concase]: branches-sort_concase
+[unbox_small_int]: branches-unbox_small_int
+[suppress_arglist_wrapper]: branches-suppress_arglist_wrapper
 [refc-sticky-value]: branches-refc-sticky-value
 
 # やってみたい事
@@ -28,7 +32,7 @@
 　Value_Header {int refCounter; int tag } だとヘッダのサイズが16byte。に対してint型が8byteなので
 これはメモリの使用効率が三分の１しか無いという事を意味する。tagもrefCounterもこんなに大きいサイズはいらない
 ので縮小するだけで空間効率が向上する。
-  => [refc-sticky-value](branches-refc-sticky-value)で解決する
+  => [refc-sticky-value][]で解決する
 
 #### よく使うサイズのオブジェクトをキャッシュしてフリーリスト割当する
 要するに、reuse analysis を動的にやるという事に等しい。
