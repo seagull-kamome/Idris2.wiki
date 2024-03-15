@@ -15,10 +15,13 @@
 [suppress_arglist_wrapper]: branches-suppress_arglist_wrapper
 [refc-sticky-value]: branches-refc-sticky-value
 
+
+
+
 # やってみたい事
 #### erase intToBool
 ただのキャストに手間かけすぎなので消去したい。
-バックエンドでの最適化の事を考えると、そもそもboolはprimitiveであるべきだよ。
+バックエンドでの最適化の事を考えると、そもそもboolはprimitiveであるべきだと思う。
 
 #### unboxing関係
 整数の算術操作で、一旦シフトしてuint32_tに戻してから計算して、またシフトしてValue*に戻すのが気持ち悪い。
@@ -45,6 +48,8 @@
 unboxが無い場合は、小さい整数にこれを適用するとかなり効果が高い。
 
 #### 循環参照
+[不死オブジェクトの導入][refc-sticky-value]にも関係する。
+mark&sweep型の2nd level GCを導入しないと無理。
 
 #### multi threading対応
 refcはmulti threadingに対応していないのをなんとかする。
@@ -60,4 +65,6 @@ refcはmulti threadingに対応していないのをなんとかする。
 #### Cから外部schemeインタプリタにFFIできればコンパイラをRefCにコンパイルしてREPLも動くようにできるのでは？
 めんどくさすぎる
 
+#### supportライブラリのドキュメント
+ソースになんのコメントも入ってない、特に、Value*が実際にはどんな型を要求しているのかのドキュメントが存在してしかるべきである。
 
