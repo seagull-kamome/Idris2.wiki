@@ -7,6 +7,8 @@
 * [unbox_small_int](branches-unbox_small_int) -- 小さい整数型をポインタにパックしてunboxする試み
 * [suppress_arglist_wrapper](branches-suppress_arglist_wrapper) -- クロージャの実装の汚さに嫌気がさしてやった。事故ってゴミだらけ
 * ~~[erase_trivial_constructors](branches-erase_trivial_constructors) -- NIL,NOTHING,ZERO,UNITといったコンストラクタをNULLに割り当ててコスト節減~~ マージされました
+* [refc-sticky-value](branches-refc-sticky-value) -- 不死データの導入と、関連する改善提案
+
 
 # やってみたい事
 #### erase intToBool
