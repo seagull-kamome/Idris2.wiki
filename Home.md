@@ -9,6 +9,9 @@
 * ~~[erase_trivial_constructors](branches-erase_trivial_constructors) -- NIL,NOTHING,ZERO,UNITといったコンストラクタをNULLに割り当ててコスト節減~~ マージされました
 
 # やってみたい事
+#### erase intToBool
+ただのキャストに手間かけすぎなので消去したい。
+
 #### unboxing関係
 整数の算術操作で、一旦シフトしてuint32_tに戻してから計算して、またシフトしてValue*に戻すのが気持ち悪い。
 これを削減したい。ANFになっているのでASTのレベルで検出するのは難しい。AVarに型をつけるしかないのか。
