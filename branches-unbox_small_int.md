@@ -1,3 +1,5 @@
+マージされました
+
 # Motivation
 
 idris2はなんでもかんでもboxingしているので、当然だけどintとかuint32_tとか、charのコストが
