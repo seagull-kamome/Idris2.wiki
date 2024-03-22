@@ -4,7 +4,7 @@
 ## branches
 * [main][]  -- （ほぼ）全部入り。マージの実験と私の常用バージョン
 * [sort_concase][] -- パターンマッチ順をソートしてみようという試み
-* [unbox_small_int][] -- 小さい整数型をポインタにパックしてunboxする試み
+* ~~[unbox_small_int][] -- 小さい整数型をポインタにパックしてunboxする試み~~ マージされました
 * [suppress_arglist_wrapper][] -- クロージャの実装の汚さに嫌気がさしてやった。事故ってゴミだらけ
 * ~~[erase_trivial_constructors](branches-erase_trivial_constructors) -- NIL,NOTHING,ZERO,UNITといったコンストラクタをNULLに割り当ててコスト節減~~ マージされました
 * [refc-sticky-value][] -- 不死データの導入と、関連する改善提案
